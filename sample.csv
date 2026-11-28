@@ -1,0 +1,5 @@
+scenario,metric,period,value
+Base,Revenue,1,120
+Base,Revenue,1,121
+Stress,Revenue,2,invalid
+Stress,Expense,2,90
