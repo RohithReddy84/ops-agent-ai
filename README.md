@@ -1,15 +1,28 @@
-# OpsAgent — AI Data Quality Assistant
-A Python prototype that lets an LLM call a read-only CSV validation tool and explain data quality findings. Uses synthetic data only; no employer code or data.
+# OpsAgent | AI Data Quality & Scenario Analysis
 
-## Run
-Python 3.10+, no dependencies.
+A Python portfolio prototype for reviewing synthetic financial datasets. Deterministic tools calculate findings; an optional LLM selects tools and explains results. No employer data or code is used.
+
+## Features
+- CSV checks for missing keys, duplicate composite keys, nonnumeric and nonfinite values.
+- Scenario comparison aligned by metric and period, with decimal deltas, missing matches, and invalid/duplicate row exclusions.
+- Two allowlisted, read-only LLM tools with argument checks and a bounded four-request loop.
+- Offline CLI and JSON report export (refuses to overwrite an existing report).
+- Automated regression tests using a mocked LLM; GitHub Actions configuration for Python 3.11 and 3.12.
+
+## Run locally
+Python 3.10+; standard library only.
 
 ```sh
-python agent.py --offline
+python report.py --compare Base Stress --output report.json
 python -m unittest -v
-export OPENAI_API_KEY='your-key' # set locally; never commit
-export OPENAI_MODEL='your-tool-capable-model'
-python agent.py 'Find duplicates and invalid values'
 ```
 
-Flow: user question → LLM → constrained tool call → Python CSV validation → structured findings → LLM explanation. The tool cannot write files or execute arbitrary commands. The loop is capped at four model requests. Offline mode is deterministic validation, not AI. Unit tests mock the model; live API integration requires a valid key and compatible model and has not been tested here. Do not send confidential data to an external model.
+Input CSV fields: `scenario,metric,period,value`. The included sample intentionally contains bad records. Comparison uses exact metric/period matches and excludes ambiguous duplicate keys rather than silently choosing one.
+
+For optional live AI mode, set `OPENAI_API_KEY` and `OPENAI_MODEL` in your local environment, using a compatible tool-calling model. Then run:
+
+```sh
+python agent.py 'Check the dataset and compare Base with Stress.'
+```
+
+Architecture: question → LLM → read-only tool selection → deterministic Python analysis → structured JSON → explanation. Offline reports never call the model. The report writer is CLI-only, not an agent tool. The model sees tool results, not arbitrary filesystem access. Do not submit confidential data. Live API behavior is not yet verified; tests exercise offline and mock-model paths.

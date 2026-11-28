@@ -4,7 +4,7 @@ from agent import inspect_csv,run_agent
 P=Path(__file__).with_name('sample.csv')
 class Tests(unittest.TestCase):
     def test_validation(self):
-        r=inspect_csv(P); self.assertEqual(r['row_count'],4); self.assertEqual(len(r['issues']),2)
+        r=inspect_csv(P); self.assertEqual(r['row_count'],8); self.assertEqual(len(r['issues']),2)
     def test_tool_loop(self):
         def mock(m):
             if m[-1]['role']=='tool':

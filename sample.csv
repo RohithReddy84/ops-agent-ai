@@ -3,3 +3,7 @@ Base,Revenue,1,120
 Base,Revenue,1,121
 Stress,Revenue,2,invalid
 Stress,Expense,2,90
+Base,Expense,2,80
+Base,Assets,1,100
+Stress,Assets,1,85
+Stress,Revenue,1,100
